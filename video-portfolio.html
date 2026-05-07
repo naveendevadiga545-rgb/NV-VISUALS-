@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NV Visuals – Video Editor Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #080810;
+    --surface: #10101c;
+    --border: #1c1c2e;
+    --red: #ff2d55;
+    --orange: #ff6a00;
+    --gold: #ffd700;
+    --blue: #00b4ff;
+    --text: #f5f5fa;
+    --muted: #6a6a88;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 2rem 1rem 4rem;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% -10%, rgba(255,45,85,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 30% at 10% 80%, rgba(0,180,255,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse 30% 20% at 90% 60%, rgba(255,106,0,0.08) 0%, transparent 50%);
+    pointer-events: none; z-index: 0;
+    animation: bgPulse 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes bgPulse {
+    from { opacity: .7; }
+    to { opacity: 1; }
+  }
+
+  /* Film grain overlay */
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: .4;
+  }
+
+  .container {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 480px;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 1.2rem;
+  }
+
+  /* PROFILE */
+  .profile {
+    text-align: center;
+    padding: 2rem 0 1rem;
+    animation: fadeDown .7s ease both;
+  }
+
+  .avatar-wrap {
+    position: relative;
+    width: 96px; height: 96px;
+    margin: 0 auto 1rem;
+  }
+
+  .avatar {
+    width: 96px; height: 96px; border-radius: 50%;
+    background: linear-gradient(135deg, #1a1a2e, #0a0a18);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.8rem;
+    position: relative; z-index: 1;
+  }
+
+  .avatar-ring {
+    position: absolute; inset: -3px;
+    border-radius: 50%;
+    background: conic-gradient(var(--red), var(--orange), var(--gold), var(--blue), var(--red));
+    animation: spin 4s linear infinite;
+    z-index: 0;
+  }
+  .avatar-ring::after {
+    content: ''; position: absolute; inset: 3px;
+    border-radius: 50%; background: var(--bg);
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .profile-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    letter-spacing: .06em;
+    background: linear-gradient(90deg, #fff 40%, var(--red));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+    margin-bottom: .3rem;
+  }
+
+  .profile-title {
+    font-size: .85rem; font-weight: 600;
+    color: var(--red); text-transform: uppercase;
+    letter-spacing: .15em; margin-bottom: .6rem;
+  }
+
+  .profile-bio {
+    color: var(--muted); font-size: .92rem;
+    line-height: 1.6; max-width: 380px; margin: 0 auto;
+  }
+
+  /* STATS */
+  .stats {
+    display: flex; gap: 2rem;
+    padding: .8rem 2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    animation: fadeDown .7s .1s ease both; opacity: 0;
+    animation-fill-mode: forwards;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem; letter-spacing: .05em;
+    background: linear-gradient(90deg, var(--red), var(--orange));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .stat-label { font-size: .72rem; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: .1em; }
+
+  /* SECTION LABEL */
+  .section-label {
+    width: 100%; text-align: left;
+    font-size: .72rem; font-weight: 700;
+    letter-spacing: .15em; text-transform: uppercase;
+    color: var(--muted); padding: 0 .2rem;
+  }
+
+  /* LINKS */
+  .link-card {
+    width: 100%;
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.3rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    text-decoration: none; color: var(--text);
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+    position: relative; overflow: hidden;
+    animation: fadeUp .6s ease both; opacity: 0;
+    animation-fill-mode: forwards;
+  }
+
+  .link-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px; border-radius: 0 2px 2px 0;
+    transition: width .3s;
+  }
+
+  .link-card:hover {
+    transform: translateX(5px);
+    box-shadow: -4px 0 20px rgba(255,45,85,.15);
+  }
+  .link-card:hover::before { width: 100%; opacity: .04; }
+  .link-card:hover { border-color: rgba(255,45,85,.3); }
+
+  .link-card.yt::before { background: #ff0000; }
+  .link-card.yt:hover { border-color: rgba(255,0,0,.3); box-shadow: -4px 0 20px rgba(255,0,0,.1); }
+
+  .link-card.ig::before { background: linear-gradient(180deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+  .link-card.ig:hover { border-color: rgba(220,39,67,.3); box-shadow: -4px 0 20px rgba(220,39,67,.1); }
+
+  .link-card.work::before { background: var(--blue); }
+  .link-card.work:hover { border-color: rgba(0,180,255,.3); box-shadow: -4px 0 20px rgba(0,180,255,.1); }
+
+  .link-card.contact::before { background: var(--gold); }
+  .link-card.contact:hover { border-color: rgba(255,215,0,.3); box-shadow: -4px 0 20px rgba(255,215,0,.1); }
+
+  .link-card.bts::before { background: var(--orange); }
+  .link-card.bts:hover { border-color: rgba(255,106,0,.3); box-shadow: -4px 0 20px rgba(255,106,0,.1); }
+
+  .link-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+  }
+
+  .link-icon.yt { background: rgba(255,0,0,.12); }
+  .link-icon.ig { background: rgba(220,39,67,.12); }
+  .link-icon.work { background: rgba(0,180,255,.12); }
+  .link-icon.contact { background: rgba(255,215,0,.1); }
+  .link-icon.bts { background: rgba(255,106,0,.12); }
+
+  .link-text { flex: 1; }
+  .link-title { font-weight: 600; font-size: .98rem; }
+  .link-sub { font-size: .78rem; color: var(--muted); margin-top: .1rem; }
+  .link-arrow { color: var(--muted); font-size: 1rem; transition: transform .2s, color .2s; }
+  .link-card:hover .link-arrow { transform: translateX(3px); color: var(--text); }
+
+  /* SHOWREEL CARD */
+  .showreel {
+    width: 100%;
+    background: linear-gradient(135deg, #1a0a12, #0a0a1a);
+    border: 1px solid rgba(255,45,85,.2);
+    border-radius: 20px; overflow: hidden;
+    position: relative; cursor: pointer;
+    animation: fadeUp .6s .05s ease both; opacity: 0;
+    animation-fill-mode: forwards;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .showreel:hover { transform: scale(1.01); box-shadow: 0 10px 40px rgba(255,45,85,.2); }
+
+  .showreel-inner {
+    padding: 2rem;
+    display: flex; align-items: center; gap: 1.5rem;
+    position: relative; z-index: 1;
+  }
+
+  .play-btn {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--red), var(--orange));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; flex-shrink: 0;
+    box-shadow: 0 0 30px rgba(255,45,85,.4);
+    animation: playPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes playPulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(255,45,85,.3); }
+    50% { box-shadow: 0 0 40px rgba(255,45,85,.6); }
+  }
+
+  .showreel-tag {
+    font-size: .72rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .12em; color: var(--red); margin-bottom: .3rem;
+  }
+  .showreel-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem; letter-spacing: .04em; line-height: 1;
+  }
+  .showreel-sub { font-size: .8rem; color: var(--muted); margin-top: .3rem; }
+
+  /* Film strip deco */
+  .film-strip {
+    display: flex; gap: 4px; padding: .5rem 1.2rem;
+    border-top: 1px solid rgba(255,45,85,.1);
+    overflow: hidden;
+  }
+  .film-frame {
+    width: 40px; height: 26px; border-radius: 3px; flex-shrink: 0;
+    opacity: .5;
+  }
+  .film-frame:nth-child(odd) { background: rgba(255,45,85,.2); }
+  .film-frame:nth-child(even) { background: rgba(255,106,0,.15); }
+
+  /* SKILLS */
+  .skills-row {
+    width: 100%;
+    display: flex; flex-wrap: wrap; gap: .6rem;
+    animation: fadeUp .6s .3s ease both; opacity: 0;
+    animation-fill-mode: forwards;
+  }
+  .skill-tag {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 50px; padding: .35rem .9rem;
+    font-size: .78rem; font-weight: 500; color: var(--muted);
+    transition: border-color .2s, color .2s;
+  }
+  .skill-tag:hover { border-color: var(--red); color: var(--text); }
+
+  /* FOOTER */
+  .footer {
+    color: var(--muted); font-size: .75rem;
+    text-align: center; padding-top: 1rem;
+    animation: fadeUp .6s .5s ease both; opacity: 0;
+    animation-fill-mode: forwards;
+  }
+  .footer span { color: var(--red); }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* stagger delays */
+  .link-card:nth-of-type(1) { animation-delay: .15s; }
+  .link-card:nth-of-type(2) { animation-delay: .22s; }
+  .link-card:nth-of-type(3) { animation-delay: .29s; }
+  .link-card:nth-of-type(4) { animation-delay: .36s; }
+  .link-card:nth-of-type(5) { animation-delay: .43s; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- PROFILE -->
+  <div class="profile">
+    <div class="avatar-wrap">
+      <div class="avatar-ring"></div>
+      <div class="avatar">🎬</div>
+    </div>
+    <div class="profile-name">NV Visuals</div>
+    <div class="profile-title">✂️ Video Editor & Content Creator</div>
+    <p class="profile-bio">Hi, I'm Naveen. I am a passionate Video Editor dedicated to turning raw footage into compelling stories. Whether it's high-energy social media content or professional corporate videos, I focus on clean cuts, perfect pacing, and engaging visuals to help my clients stand out. Let's bring your vision to life.</p>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">150+</div>
+      <div class="stat-label">Projects</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5YRS</div>
+      <div class="stat-label">Experience</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">50M+</div>
+      <div class="stat-label">Views Generated</div>
+    </div>
+  </div>
+
+  <!-- SHOWREEL -->
+  <div class="section-label">🎞️ My Edits</div>
+
+  <div class="showreel">
+    <div class="showreel-inner">
+      <div class="play-btn">▶</div>
+      <div>
+        <div class="showreel-tag">Edit 01 · NV Visuals</div>
+        <div class="showreel-title">Featured Edit #1</div>
+        <div class="showreel-sub">Social Media · Corporate Videos · Reels</div>
+      </div>
+    </div>
+    <div class="video-embed">
+      <iframe
+        src="https://drive.google.com/file/d/1VL8cqhaAecFalt6F_fnYy7y0WkwKkfZ8/preview"
+        width="100%" height="240"
+        allow="autoplay"
+        style="border:none; display:block; border-radius: 0 0 18px 18px;"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+
+  <div class="showreel">
+    <div class="showreel-inner">
+      <div class="play-btn">▶</div>
+      <div>
+        <div class="showreel-tag">Edit 02 · NV Visuals</div>
+        <div class="showreel-title">Featured Edit #2</div>
+        <div class="showreel-sub">Social Media · Corporate Videos · Reels</div>
+      </div>
+    </div>
+    <div class="video-embed">
+      <iframe
+        src="https://drive.google.com/file/d/1rOKbY4WYXfiyA1RICJWBxm6XZDWSvfsy/preview"
+        width="100%" height="240"
+        allow="autoplay"
+        style="border:none; display:block; border-radius: 0 0 18px 18px;"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+
+  <!-- LINKS -->
+  <div class="section-label" style="margin-top:.4rem">🔗 Find Me Online</div>
+
+  <a class="link-card yt" href="#" target="_blank">
+    <div class="link-icon yt">▶️</div>
+    <div class="link-text">
+      <div class="link-title">YouTube Channel</div>
+      <div class="link-sub">Tutorials, edits & behind-the-scenes</div>
+    </div>
+    <div class="link-arrow">→</div>
+  </a>
+
+  <a class="link-card ig" href="#" target="_blank">
+    <div class="link-icon ig">📸</div>
+    <div class="link-text">
+      <div class="link-title">Instagram Reels</div>
+      <div class="link-sub">Short-form edits & daily content</div>
+    </div>
+    <div class="link-arrow">→</div>
+  </a>
+
+  <a class="link-card work" href="#" target="_blank">
+    <div class="link-icon work">💼</div>
+    <div class="link-text">
+      <div class="link-title">Full Portfolio</div>
+      <div class="link-sub">Browse all client projects & case studies</div>
+    </div>
+    <div class="link-arrow">→</div>
+  </a>
+
+  <a class="link-card bts" href="#" target="_blank">
+    <div class="link-icon bts">🎛️</div>
+    <div class="link-text">
+      <div class="link-title">My Editing Setup</div>
+      <div class="link-sub">Gear, software & workflow breakdown</div>
+    </div>
+    <div class="link-arrow">→</div>
+  </a>
+
+  <a class="link-card contact" href="mailto:alex@framecraft.com">
+    <div class="link-icon contact">✉️</div>
+    <div class="link-text">
+      <div class="link-title">Hire Me / Collab</div>
+      <div class="link-sub">Let's create something cinematic together</div>
+    </div>
+    <div class="link-arrow">→</div>
+  </a>
+
+  <!-- SKILLS -->
+  <div class="section-label" style="margin-top:.4rem">🛠️ Tools & Skills</div>
+  <div class="skills-row">
+    <span class="skill-tag">Premiere Pro</span>
+    <span class="skill-tag">After Effects</span>
+    <span class="skill-tag">DaVinci Resolve</span>
+    <span class="skill-tag">Color Grading</span>
+    <span class="skill-tag">Motion Graphics</span>
+    <span class="skill-tag">Sound Design</span>
+    <span class="skill-tag">CapCut</span>
+    <span class="skill-tag">Final Cut Pro</span>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">Made with <span>♥</span> by Naveen · NV Visuals · Open to freelance work</div>
+
+</div>
+</body>
+</html>
